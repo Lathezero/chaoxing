@@ -1,0 +1,29 @@
+requests>=2.32.5
+pyaes>=1.6.1
+beautifulsoup4>=4.14.2
+lxml
+argparse>=1.4.0
+loguru>=0.7.3
+celery>=5.5.3
+flask>=3.1.2
+fonttools>=4.60.1
+openai>=1.109.1
+tqdm>=4.67.1
+httpx>=0.28.1
+urllib3>=2.5.0
+# Web UI dependencies
+Flask-SocketIO>=5.3.0
+python-socketio>=5.9.0
+eventlet>=0.33.0
+flask-cors>=4.0.0
+simple-websocket>=0.10.0
+# Multi-user dependencies
+SQLAlchemy>=2.0.0
+bcrypt>=4.0.0
+cryptography>=41.0.0
+PyJWT>=2.8.0
+python-dotenv>=1.0.0
+# MySQL support (optional)
+pymysql>=1.1.0
+# PostgreSQL (optional, for production)
+# psycopg2-binary>=2.9.0
