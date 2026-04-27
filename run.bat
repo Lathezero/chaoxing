@@ -21,8 +21,12 @@ if not exist "%FRONTEND_DIR%" (
     exit /b 1
 )
 
-:: 打开新终端，进入frontend目录并执行npm命令
-start cmd /k "cd /d %FRONTEND_DIR% && echo 安装前端依赖... && npm install && echo 启动前端服务... && npm run dev"
+:: 检查node_modules是否存在，不存在则安装依赖
+if not exist "%FRONTEND_DIR%\node_modules" (
+    echo 首次运行，安装前端依赖...
+    cd /d "%FRONTEND_DIR%" && npm install
+)
+start cmd /k "cd /d %FRONTEND_DIR% && echo 启动前端服务... && npm run dev"
 
 echo ==============================================
 echo 后端和前端服务已启动！

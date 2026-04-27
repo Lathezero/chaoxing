@@ -837,7 +837,7 @@ class AI(Tiku):
         self.endpoint = self._conf['endpoint']
         self.key = self._conf['key']
         self.model = self._conf['model']
-        self.http_proxy = self._conf['http_proxy']
+        self.http_proxy = self._conf.get('http_proxy', '')
         self.min_interval_seconds = int(self._conf['min_interval_seconds'])
 
 class SiliconFlow(Tiku):
