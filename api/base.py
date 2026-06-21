@@ -170,6 +170,14 @@ class Chaoxing:
         if resp and resp.json()["status"] == True:
             save_cookies(_session)
             SessionManager.update_cookies()
+            # 多用户场景下账号使用独立 session，需把新登录的 cookie 同步进去，
+            # 否则后续请求(如获取课程列表)仍用旧 cookie 导致返回空数据。
+            # 先清空旧 cookie，避免新旧 JSESSIONID(domain 不同) 共存触发 CookieConflictError
+            if self.account is not None:
+                acct_session = getattr(self.account, "_session", None)
+                if acct_session is not None:
+                    acct_session.cookies.clear()
+                    acct_session.cookies.update(_session.cookies)
             logger.info("登录成功...")
             return {"status": True, "msg": "登录成功"}
         else:
